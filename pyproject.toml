@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "earworm"
+version = "0.1.0"
+description = "Hum it, find it: query-by-humming over 12,937 public-domain tunes with Spotify's Basic Pitch, Voyager and Pedalboard"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Megan Gadiparthy"}]
+requires-python = ">=3.10"
+# Basic Pitch itself is installed separately with --no-deps (see README): its declared
+# dependencies pin an old TensorFlow that won't install on Python 3.12+, and Earworm
+# only needs its ONNX model, which runs on onnxruntime. These are its runtime needs.
+dependencies = [
+    "numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "music21>=9", "voyager>=2", "pedalboard>=0.9",
+    "librosa>=0.10", "soundfile>=0.12", "onnxruntime>=1.16", "mir_eval>=0.7", "pretty_midi>=0.2.10",
+    "resampy>=0.4", "scikit-learn>=1.2", "typing-extensions",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+earworm = "earworm.cli:main"
+
+[tool.setuptools]
+packages = ["earworm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs the Basic Pitch model (a few seconds)"]
